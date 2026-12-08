@@ -591,5 +591,47 @@ setTimeout(()=>{if(!won)skip.classList.add('show')},25000);
 // lock screen: halka parallax
 (function(){var a=document.querySelector('#lock .aur');if(!a||matchMedia('(prefers-reduced-motion:reduce)').matches)return;addEventListener('pointermove',function(e){var x=(e.clientX/innerWidth-.5)*26,y=(e.clientY/innerHeight-.5)*26;a.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)'},{passive:true})})();
 </script>
+<style>
+body::after{content:'';position:fixed;inset:8px;z-index:98;pointer-events:none;border:1px solid rgba(217,183,121,.35);border-radius:22px;box-shadow:inset 0 0 60px rgba(217,183,121,.08)}
+h2.serif,.xsec h3{background:linear-gradient(100deg,#b8924f,#fff6df 35%,#d9b779 60%,#e58aa6);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:xshine 6s ease-in-out infinite alternate}
+@keyframes xshine{to{background-position:100% 0}}
+.xsec,.player,.paper{box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 40px rgba(217,183,121,.14),inset 0 1px 0 rgba(255,246,223,.18)}
+.xsec{margin-left:18px;margin-right:18px;backdrop-filter:blur(14px)}
+@media(min-width:600px){.xsec{margin-left:auto;margin-right:auto}}
+#lbar,#spin,#go,#blow,.xbtn,.blow{box-shadow:0 0 28px rgba(217,183,121,.45);letter-spacing:.03em}
+button:active{filter:brightness(1.2)}
+@media(prefers-reduced-motion:reduce){h2.serif,.xsec h3{animation:none}}
+.xh{position:fixed;z-index:99;pointer-events:none;color:#e58aa6;animation:xup 1.1s ease-out forwards}
+@keyframes xup{to{transform:translateY(-90px) scale(1.8);opacity:0}}
+.xp{position:absolute;bottom:-20px;width:5px;height:5px;border-radius:50%;background:#f7e7c2;box-shadow:0 0 10px 3px rgba(217,183,121,.7);z-index:1;pointer-events:none;animation:xf linear infinite}
+@keyframes xf{to{transform:translateY(-110vh);opacity:0}}
+.xsec{max-width:560px;margin:56px auto;padding:30px 20px;text-align:center;border:1px solid var(--line);border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(196,106,134,.08))}
+.xsec h3{font:600 30px 'Cormorant Garamond',Georgia,serif;color:var(--gold);margin-bottom:12px}
+.xsec p{min-height:64px;line-height:1.6;margin-bottom:16px}
+.xbtn{border:0;border-radius:999px;padding:13px 26px;font:600 15px 'Manrope',sans-serif;color:#2a1520;background:linear-gradient(100deg,#f7e7c2,#d9b779,#e58aa6);cursor:pointer}
+.xbal{display:flex;justify-content:center;gap:10px;margin-bottom:16px}
+.xbal button{font-size:40px;background:none;border:0;cursor:pointer;animation:xbob 2.4s ease-in-out infinite alternate}
+.xbal button:nth-child(even){animation-delay:-1.2s}
+@keyframes xbob{to{transform:translateY(-12px)}}
+@media(prefers-reduced-motion:reduce){.xp,.xbal button{animation:none}}
+</style>
+<script>
+(()=>{
+const q=id=>document.getElementById(id);
+const heart=(x,y,c)=>{const h=document.createElement('span');h.className='xh';h.textContent=c||'♥';h.style.left=x-8+'px';h.style.top=y-10+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),1100)};
+addEventListener('pointerdown',e=>heart(e.clientX,e.clientY));
+for(let i=0;i<22;i++){const p=document.createElement('i');p.className='xp';p.style.left=Math.random()*100+'%';p.style.animationDuration=7+Math.random()*9+'s';p.style.animationDelay=-Math.random()*12+'s';q('lock').appendChild(p)}
+const at=q('letterSec');
+const sec=h=>{const s=document.createElement('section');s.className='xsec';s.innerHTML=h;at.parentNode.insertBefore(s,at);return s};
+const R=['Aapki muskurahat din bana deti hai.','Aap bina judge kiye baat sunti hain.','Aapke saath boring waqt bhi maze ka ho jata hai.','Aap mushkil waqt mein saath khari rehti hain.','Aap jaisi hain, bilkul waisi hi khaas hain.','Aapki dosti dua jaisi hai.'];
+let i=0;const a=sec('<h3>Aap khaas kyun hain?</h3><p id="xr">Button dabaiye aur ek wajah padhiye</p><button class="xbtn">Agli wajah</button>');
+a.querySelector('button').onclick=()=>{q('xr').textContent=R[i++%R.length]};
+const W=['Aap hamesha khush rahein ♥','Aapke saare khwab poore hon ✨','Sehat aur sukoon mile 🤲','Kamyabi aapke qadam choome 🌟','Hamari dosti salamat rahe 🤝'];
+let n=0;const b=sec('<h3>Wish Balloons</h3><div class="xbal">'+W.map(()=>'<button aria-label="balloon">🎈</button>').join('')+'</div><p id="xw">Har balloon phoriye, andar ek dua hai</p>');
+b.querySelectorAll('button').forEach((x,k)=>x.onclick=()=>{q('xw').textContent=W[k];x.style.visibility='hidden';if(++n==W.length)q('xw').textContent=W[k]+' — saari duayein aapki!'});
+const c=sec('<h3>Aakhri Surprise</h3><p>Ek dafa dabaiye aur aasman dekhiye</p><button class="xbtn">Aatishbazi 🎆</button>');
+c.querySelector('button').onclick=()=>{for(let k=0;k<60;k++)setTimeout(()=>heart(Math.random()*innerWidth,Math.random()*innerHeight,['✨','🎆','♥','🌸'][k%4]),k*50)};
+})();
+</script>
 </body>
 </html>
